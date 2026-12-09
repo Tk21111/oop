@@ -1,0 +1,18 @@
+# Virtual environment (automatically ignored by uv, but good practice to include)
+.venv/
+
+# uv state & cache directories
+.uv/
+
+# Python build artifacts and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+build/
+dist/
+*.egg-info/
+
+# Environment variables / secrets
+.env
+.env.local
