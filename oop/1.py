@@ -3,7 +3,7 @@ try:
 except ValueError:
     print("Invalid")
     print(f"Total: 0")
-
+    exit()
 list = []
 
 if a > b :
@@ -11,7 +11,7 @@ if a > b :
     a = b
     b = tmp
 for num in range(a,b+1):
-    if (num % 7 == 0 or "7" in str(num)) and num % 5 != 0:
+    if num % 5 != 0 and (num % 7 == 0 or "7" in str(num)) :
         list.append(str(num))
 
 if len(list) == 0:
