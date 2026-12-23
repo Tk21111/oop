@@ -11,9 +11,9 @@ def delete_minus(x):
         for sub_list in x 
     ]
     
+    print(result)
     #filter out len(list) == 0 
     result = [ sub_list for sub_list in result if len(sub_list) != 0 ]
-    print(result)
     return result
 
 # assert delete_minus([0, -1]) == [0]
