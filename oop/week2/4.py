@@ -1,16 +1,17 @@
 def delete_minus(x):
    
-   #check not list
+   #check not list , sublist , int
     if(not isinstance(x,list) or not all([isinstance(sub_list,list) and all(isinstance(n,int) for n in sub_list ) for sub_list in x]) ):
         return "Invalid"
     #check not all int
 
-    
+    #check for >=0 and bring  up
     result = [
         [num for num in sub_list if int(num) >= 0]
         for sub_list in x 
     ]
     
+    #filter out len(list) == 0 
     result = [ sub_list for sub_list in result if len(sub_list) != 0 ]
     print(result)
     return result

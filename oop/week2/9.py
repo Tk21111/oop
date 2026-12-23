@@ -17,15 +17,17 @@ def day_in_year(year):
 
 def day_of_year(day, month, year):
     
+    #account for leap yes
     day_in_months = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     if is_leap(year):
         day_in_months[1] = 29
     
     day_passed = 0
     
+    # +month
     for i in range(month - 1):
         day_passed += day_in_months[i]
-                
+    #+day                
     day_passed+= day
     
     return day_passed
@@ -36,11 +38,14 @@ def date_diff(date1, date2):
     
     y1 = int(date1.split("-")[2])
     y2 = int(date2.split("-")[2])
+    
+    #same year
     if y1 == y2 :
         tmp = day_of_year(*map(int, date2.split("-")))
         tmp -= day_of_year(*map(int, date1.split("-")))
-        return tmp
+        return tmp + 1
     
+    #diff year
     day_passed += (day_in_year(y1) - day_of_year(*map(int, date1.split("-"))) )   
     print(day_passed) 
     day_passed += day_of_year(*map(int, date2.split("-"))) 
