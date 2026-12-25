@@ -1,11 +1,18 @@
-def count_minus(text):
-    text_list = text.split(" ")
+def is_neg(num):
+    try:
+        return int(num) < 0
+    except ValueError:
+        return False
     
-    #filter out not numa
-    try :
-        minus_list = [num for num in text_list if int(num) < 0]
-    except (ValueError , TypeError):
+def count_minus(text):
+    
+    if not isinstance(text,str):
         return "Invalid"
+    
+    text_list = text.split(" ")
+    #filter out not numa
+    minus_list = [num for num in text_list if is_neg(num)]
+
 
     print(minus_list)
     return len(minus_list)
@@ -13,5 +20,5 @@ def count_minus(text):
 
 # assert count_minus("1 -2 3 -4") == 2
 print("====")
-# assert count_minus("-3 abc --3 -7") == 2
-count_minus("abc -4.5 --3 - 3- -12a")
+assert count_minus("-3 abc --3 -7") == 2
+assert count_minus("abc -4.5 --3 - 3- -12a") == 0

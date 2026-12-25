@@ -3,9 +3,14 @@ def min_number(text):
     result = ""
     
     if text is None:
-        return 0
+        return "Invalid"
     
     l_number = text.split(" ")
+    
+    try :
+        [int(n) for n in l_number]
+    except ValueError:
+        return "Invalid"
     l_number.sort()
     
     # print(l_number.count("0"))
